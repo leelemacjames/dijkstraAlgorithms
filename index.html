@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Graph Algorithms Study Guide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);padding:20px;min-height:100vh}
+.container{max-width:1400px;margin:0 auto}
+header{background:#fff;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.2);margin-bottom:30px;text-align:center}
+h1{color:#2c3e50;font-size:2.5em;margin-bottom:10px}
+.subtitle{color:#666;font-size:1.1em;margin:10px 0}
+.nav-links{margin-top:15px;padding-top:15px;border-top:2px solid #e0e0e0}
+.nav-link{display:inline-block;background:#667eea;color:#fff;padding:10px 25px;border-radius:25px;text-decoration:none;margin:5px;font-weight:600;transition:transform 0.3s}
+.nav-link:hover{transform:translateY(-3px)}
+.section-card{background:#fff;padding:30px;margin:20px 0;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.algo-header{display:flex;align-items:center;gap:15px;padding-bottom:15px;border-bottom:3px solid #667eea;margin-bottom:20px}
+.algo-icon{font-size:2.5em}
+.algo-title{color:#2c3e50;font-size:1.8em;font-weight:bold}
+.concept-box{background:#f8f9fa;padding:20px;margin:15px 0;border-radius:10px;border-left:4px solid #667eea}
+.concept-box h3{color:#667eea;margin-bottom:10px}
+.concept-box p{line-height:1.8;color:#555}
+.concept-box ul{margin-left:25px;margin-top:10px;line-height:1.8}
+.visual-demo{background:#fff;padding:20px;margin:20px 0;border-radius:10px;border:2px solid #667eea}
+.visual-title{color:#667eea;font-size:1.2em;font-weight:bold;margin-bottom:15px;text-align:center}
+.graph{display:flex;justify-content:center;margin:20px 0}
+.code-block{background:#2c3e50;color:#fff;padding:25px;border-radius:8px;margin:15px 0;overflow-x:auto;font-family:'Courier New',monospace;font-size:0.95em;line-height:2;tab-size:4;white-space:pre}
+.step-box{background:#e8f5e9;padding:15px;margin:10px 0;border-radius:8px;border-left:4px solid:#4caf50}
+.step-box strong{color:#2e7d32}
+.question-card{background:#f8f9fa;padding:25px;margin:20px 0;border-radius:10px;border-left:4px solid#667eea}
+.qnum{background:#667eea;color:#fff;padding:5px 15px;border-radius:20px;font-weight:bold;display:inline-block;margin-bottom:10px}
+.qtxt{color:#2c3e50;font-size:1.1em;line-height:1.6;margin:15px 0}
+textarea{width:100%;min-height:150px;padding:15px;border:2px solid #ddd;border-radius:8px;font-family:'Courier New',monospace;font-size:14px;margin:10px 0}
+textarea:focus{outline:none;border-color:#667eea;background:#f0f8ff}
+button{padding:10px 20px;margin:5px;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:all 0.3s}
+.btn-reveal{background:#667eea;color:#fff}
+.btn-reveal:hover{background:#5568d3;transform:translateY(-2px)}
+.btn-clear{background:#e74c3c;color:#fff}
+.answer{margin-top:15px;padding:20px;background:#e8f5e9;border-radius:8px;border-left:4px solid #4caf50;display:none}
+.answer.show{display:block;animation:slide 0.3s}
+@keyframes slide{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.answer h4{color:#2e7d32;margin-bottom:15px}
+.answer p{line-height:1.8;margin:10px 0}
+.answer ul{margin-left:25px;margin-top:10px}
+.comparison-table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:8px;overflow:hidden}
+.comparison-table th{background:#667eea;color:#fff;padding:12px;text-align:left}
+.comparison-table td{padding:12px;border-bottom:1px solid #e0e0e0}
+.highlight{background:#fff3cd;border-left:4px solid #ffc107;padding:15px;margin:15px 0;border-radius:5px}
+.node{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.2em;border:3px solid #2c3e50}
+.node-current{background:#4caf50;color:#fff;border-color:#2e7d32}
+.node-visited{background:#2196f3;color:#fff;border-color:#1976d2}
+.node-unvisited{background:#fff;color:#2c3e50}
+.edge{stroke:#2c3e50;stroke-width:2;fill:none}
+footer{text-align:center;color:#fff;margin-top:40px;padding:20px}
+footer a{color:#fff;text-decoration:underline}
+@media (max-width:768px){h1{font-size:1.8em}.section-card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🔍 IB Graph Algorithms Study Guide</h1>
+<p class="subtitle">DP Computer Science - Dijkstra's, DFS & BFS</p>
+<p style="color:#666;margin-top:10px">Master pathfinding and graph traversal algorithms</p>
+<div class="nav-links">
+<a href="https://pseudocodeinteractive.netlify.app/" class="nav-link" target="_blank">📝 Pseudocode</a>
+<a href="https://pseudocode.deepjain.com/" class="nav-link" target="_blank">📖 Reference</a>
+</div>
+</header>
+
+<!-- Dijkstra's Algorithm Section -->
+<div class="section-card">
+<div class="algo-header">
+<span class="algo-icon">🛣️</span>
+<span class="algo-title">Dijkstra's Algorithm - Shortest Path</span>
+</div>
+
+<div class="concept-box">
+<h3>What is Dijkstra's Algorithm?</h3>
+<p><strong>Dijkstra's algorithm</strong> finds the shortest path from a starting node to all other nodes in a weighted graph. It's a <strong>greedy algorithm</strong> that always selects the unvisited node with the smallest known distance.</p>
+<ul>
+<li><strong>Purpose:</strong> Find shortest paths in weighted graphs (GPS navigation, network routing)</li>
+<li><strong>Strategy:</strong> Greedy approach - always pick closest unvisited node</li>
+<li><strong>Requirements:</strong> Non-negative edge weights</li>
+<li><strong>Time Complexity:</strong> O(V²) or O(E log V) with priority queue</li>
+</ul>
+</div>
+
+<div class="visual-demo">
+<div class="visual-title">How Dijkstra's Algorithm Works</div>
+<svg width="100%" height="300" viewBox="0 0 600 250">
+<!-- Graph visualization -->
+<line x1="100" y1="125" x2="200" y2="50" class="edge"/>
+<line x1="100" y1="125" x2="200" y2="200" class="edge"/>
+<line x1="200" y1="50" x2="350" y2="50" class="edge"/>
+<line x1="200" y1="200" x2="350" y2="50" class="edge"/>
+<line x1="200" y1="50" x2="350" y2="200" class="edge"/>
+<line x1="350" y1="50" x2="500" y2="125" class="edge"/>
+<line x1="350" y1="200" x2="500" y2="125" class="edge"/>
+
+<!-- Edge weights -->
+<text x="135" y="75" fill="#e74c3c" font-weight="bold" font-size="16">4</text>
+<text x="135" y="170" fill="#e74c3c" font-weight="bold" font-size="16">2</text>
+<text x="260" y="35" fill="#e74c3c" font-weight="bold" font-size="16">3</text>
+<text x="260" y="140" fill="#e74c3c" font-weight="bold" font-size="16">1</text>
+<text x="260" y="230" fill="#e74c3c" font-weight="bold" font-size="16">2</text>
+<text x="435" y="75" fill="#e74c3c" font-weight="bold" font-size="16">5</text>
+<text x="435" y="170" fill="#e74c3c" font-weight="bold" font-size="16">3</text>
+
+<!-- Nodes -->
+<circle cx="100" cy="125" r="30" fill="#4caf50" stroke="#2e7d32" stroke-width="3"/>
+<text x="100" y="135" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">A</text>
+<circle cx="200" cy="50" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="200" y="60" text-anchor="middle" font-size="20" font-weight="bold">B</text>
+<circle cx="200" cy="200" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="200" y="210" text-anchor="middle" font-size="20" font-weight="bold">C</text>
+<circle cx="350" cy="50" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="350" y="60" text-anchor="middle" font-size="20" font-weight="bold">D</text>
+<circle cx="350" cy="200" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="350" y="210" text-anchor="middle" font-size="20" font-weight="bold">E</text>
+<circle cx="500" cy="125" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="500" y="135" text-anchor="middle" font-size="20" font-weight="bold">F</text>
+</svg>
+<p style="text-align:center;color:#666;margin-top:10px"><strong>Green:</strong> Starting node (A) | <strong>Numbers:</strong> Edge weights</p>
+</div>
+
+<div class="step-box">
+<strong>Step-by-Step Process:</strong>
+<ol style="margin-left:25px;margin-top:10px;line-height:1.8">
+<li><strong>Initialize:</strong> Set distance to start node = 0, all others = ∞</li>
+<li><strong>Select:</strong> Pick unvisited node with smallest known distance</li>
+<li><strong>Update:</strong> Calculate distances to neighbors: current_distance + edge_weight</li>
+<li><strong>Compare:</strong> If new distance < recorded distance, update it</li>
+<li><strong>Mark:</strong> Mark current node as visited</li>
+<li><strong>Repeat:</strong> Until all nodes visited or destination reached</li>
+</ol>
+</div>
+
+<div class="code-block">function DIJKSTRA(Graph, source)
+    FOR each vertex v in Graph.Vertices
+        dist[v] ← INFINITY
+        prev[v] ← UNDEFINED
+        add v to Q  // unvisited set
+    END FOR
+    
+    dist[source] ← 0
+    
+    WHILE Q is not empty
+        u ← vertex in Q with minimum dist[u]
+        remove u from Q
+        
+        FOR each neighbor v of u still in Q
+            alt ← dist[u] + length(u, v)
+            IF alt < dist[v] THEN
+                dist[v] ← alt
+                prev[v] ← u
+            END IF
+        END FOR
+    END WHILE
+    
+    RETURN dist, prev
+END function</div>
+
+<div class="highlight">
+<strong>Key Applications:</strong> GPS navigation (Google Maps), network packet routing, airline route optimization, game pathfinding
+</div>
+</div>
+
+<!-- DFS Section -->
+<div class="section-card">
+<div class="algo-header">
+<span class="algo-icon">⬇️</span>
+<span class="algo-title">Depth-First Search (DFS)</span>
+</div>
+
+<div class="concept-box">
+<h3>What is Depth-First Search?</h3>
+<p><strong>DFS</strong> explores a graph by going as deep as possible down each branch before backtracking. It uses a <strong>stack</strong> (or recursion) to remember where to backtrack to.</p>
+<ul>
+<li><strong>Purpose:</strong> Graph traversal, finding paths, detecting cycles</li>
+<li><strong>Strategy:</strong> Go deep first, backtrack when stuck</li>
+<li><strong>Data Structure:</strong> Stack (LIFO - Last In First Out)</li>
+<li><strong>Time Complexity:</strong> O(V + E) where V=vertices, E=edges</li>
+</ul>
+</div>
+
+<div class="visual-demo">
+<div class="visual-title">DFS Traversal Order</div>
+<svg width="100%" height="300" viewBox="0 0 600 250">
+<!-- Tree structure -->
+<line x1="300" y1="50" x2="150" y2="125" class="edge"/>
+<line x1="300" y1="50" x2="450" y2="125" class="edge"/>
+<line x1="150" y1="125" x2="75" y2="200" class="edge"/>
+<line x1="150" y1="125" x2="225" y2="200" class="edge"/>
+<line x1="450" y1="125" x2="375" y2="200" class="edge"/>
+<line x1="450" y1="125" x2="525" y2="200" class="edge"/>
+
+<!-- Nodes with traversal order -->
+<circle cx="300" cy="50" r="30" fill="#4caf50" stroke="#2e7d32" stroke-width="3"/>
+<text x="300" y="60" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">A₁</text>
+
+<circle cx="150" cy="125" r="30" fill="#2196f3" stroke="#1976d2" stroke-width="3"/>
+<text x="150" y="135" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">B₂</text>
+
+<circle cx="450" cy="125" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="450" y="135" text-anchor="middle" font-size="20" font-weight="bold">E₆</text>
+
+<circle cx="75" cy="200" r="30" fill="#2196f3" stroke="#1976d2" stroke-width="3"/>
+<text x="75" y="210" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">C₃</text>
+
+<circle cx="225" cy="200" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="225" y="210" text-anchor="middle" font-size="20" font-weight="bold">D₄</text>
+
+<circle cx="375" cy="200" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="375" y="210" text-anchor="middle" font-size="20" font-weight="bold">F₇</text>
+
+<circle cx="525" cy="200" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="525" y="210" text-anchor="middle" font-size="20" font-weight="bold">G₈</text>
+</svg>
+<p style="text-align:center;color:#666;margin-top:10px"><strong>Order:</strong> A→B→C→D (backtrack)→E→F→G | <strong>Subscripts:</strong> Visit sequence</p>
+</div>
+
+<div class="step-box">
+<strong>DFS Process:</strong>
+<ol style="margin-left:25px;margin-top:10px;line-height:1.8">
+<li><strong>Start:</strong> Mark starting node as visited, push to stack</li>
+<li><strong>Explore:</strong> Pop node from stack, visit it</li>
+<li><strong>Go Deep:</strong> Push all unvisited neighbors to stack</li>
+<li><strong>Backtrack:</strong> When no unvisited neighbors, pop stack</li>
+<li><strong>Repeat:</strong> Until stack is empty</li>
+</ol>
+</div>
+
+<div class="code-block">procedure DFS(Graph, start)
+    visited ← empty set
+    stack ← empty stack
+    
+    push start onto stack
+    
+    WHILE stack is not empty
+        current ← pop from stack
+        
+        IF current not in visited THEN
+            add current to visited
+            process(current)  // e.g. output the node
+            
+            FOR each neighbor of current
+                IF neighbor not in visited THEN
+                    push neighbor onto stack
+                END IF
+            END FOR
+        END IF
+    END WHILE
+END procedure
+
+// Recursive version
+procedure DFS_RECURSIVE(Graph, node, visited)
+    add node to visited
+    process(node)
+    
+    FOR each neighbor of node
+        IF neighbor not in visited THEN
+            DFS_RECURSIVE(Graph, neighbor, visited)
+        END IF
+    END FOR
+END procedure</div>
+
+<div class="highlight">
+<strong>Key Applications:</strong> Maze solving, topological sorting, finding connected components, detecting cycles, puzzle solving (Sudoku)
+</div>
+</div>
+
+<!-- BFS Section -->
+<div class="section-card">
+<div class="algo-header">
+<span class="algo-icon">↔️</span>
+<span class="algo-title">Breadth-First Search (BFS)</span>
+</div>
+
+<div class="concept-box">
+<h3>What is Breadth-First Search?</h3>
+<p><strong>BFS</strong> explores a graph level by level, visiting all neighbors before moving deeper. It uses a <strong>queue</strong> to process nodes in order of discovery.</p>
+<ul>
+<li><strong>Purpose:</strong> Shortest path in unweighted graphs, level-order traversal</li>
+<li><strong>Strategy:</strong> Explore all neighbors at current level first</li>
+<li><strong>Data Structure:</strong> Queue (FIFO - First In First Out)</li>
+<li><strong>Time Complexity:</strong> O(V + E) where V=vertices, E=edges</li>
+</ul>
+</div>
+
+<div class="visual-demo">
+<div class="visual-title">BFS Traversal Order (Level by Level)</div>
+<svg width="100%" height="300" viewBox="0 0 600 250">
+<!-- Tree structure -->
+<line x1="300" y1="50" x2="150" y2="125" class="edge"/>
+<line x1="300" y1="50" x2="450" y2="125" class="edge"/>
+<line x1="150" y1="125" x2="75" y2="200" class="edge"/>
+<line x1="150" y1="125" x2="225" y2="200" class="edge"/>
+<line x1="450" y1="125" x2="375" y2="200" class="edge"/>
+<line x1="450" y1="125" x2="525" y2="200" class="edge"/>
+
+<!-- Level indicators -->
+<text x="30" y="55" fill="#667eea" font-weight="bold">Level 0</text>
+<text x="30" y="130" fill="#667eea" font-weight="bold">Level 1</text>
+<text x="30" y="205" fill="#667eea" font-weight="bold">Level 2</text>
+
+<!-- Nodes with traversal order -->
+<circle cx="300" cy="50" r="30" fill="#4caf50" stroke="#2e7d32" stroke-width="3"/>
+<text x="300" y="60" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">A₁</text>
+
+<circle cx="150" cy="125" r="30" fill="#2196f3" stroke="#1976d2" stroke-width="3"/>
+<text x="150" y="135" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">B₂</text>
+
+<circle cx="450" cy="125" r="30" fill="#2196f3" stroke="#1976d2" stroke-width="3"/>
+<text x="450" y="135" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">E₃</text>
+
+<circle cx="75" cy="200" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="75" y="210" text-anchor="middle" font-size="20" font-weight="bold">C₄</text>
+
+<circle cx="225" cy="200" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="225" y="210" text-anchor="middle" font-size="20" font-weight="bold">D₅</text>
+
+<circle cx="375" cy="200" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="375" y="210" text-anchor="middle" font-size="20" font-weight="bold">F₆</text>
+
+<circle cx="525" cy="200" r="30" fill="#fff" stroke="#2c3e50" stroke-width="3"/>
+<text x="525" y="210" text-anchor="middle" font-size="20" font-weight="bold">G₇</text>
+</svg>
+<p style="text-align:center;color:#666;margin-top:10px"><strong>Order:</strong> A→B→E→C→D→F→G (level by level) | <strong>Subscripts:</strong> Visit sequence</p>
+</div>
+
+<div class="step-box">
+<strong>BFS Process:</strong>
+<ol style="margin-left:25px;margin-top:10px;line-height:1.8">
+<li><strong>Start:</strong> Mark starting node as visited, add to queue</li>
+<li><strong>Dequeue:</strong> Remove first node from queue, visit it</li>
+<li><strong>Explore Level:</strong> Add all unvisited neighbors to queue</li>
+<li><strong>Mark Visited:</strong> Mark each neighbor as visited when added</li>
+<li><strong>Repeat:</strong> Until queue is empty</li>
+</ol>
+</div>
+
+<div class="code-block">procedure BFS(Graph, start)
+    visited ← empty set
+    queue ← empty queue
+    
+    add start to visited
+    enqueue start into queue
+    
+    WHILE queue is not empty
+        current ← dequeue from queue
+        process(current)  // e.g. output the node
+        
+        FOR each neighbor of current
+            IF neighbor not in visited THEN
+                add neighbor to visited
+                enqueue neighbor into queue
+            END IF
+        END FOR
+    END WHILE
+END procedure</div>
+
+<div class="highlight">
+<strong>Key Applications:</strong> Shortest path in unweighted graphs, social network connections ("friends of friends"), web crawling, GPS navigation
+</div>
+</div>
+
+<!-- Comparison Table -->
+<div class="section-card">
+<h2 style="color:#667eea;margin-bottom:20px">Algorithm Comparison</h2>
+<table class="comparison-table">
+<thead>
+<tr>
+<th>Feature</th>
+<th>Dijkstra's</th>
+<th>DFS</th>
+<th>BFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Shortest path (weighted)</td>
+<td>Graph traversal, path finding</td>
+<td>Shortest path (unweighted)</td>
+</tr>
+<tr>
+<td><strong>Data Structure</strong></td>
+<td>Priority Queue</td>
+<td>Stack (or recursion)</td>
+<td>Queue</td>
+</tr>
+<tr>
+<td><strong>Strategy</strong></td>
+<td>Greedy (smallest distance)</td>
+<td>Go deep, backtrack</td>
+<td>Level by level</td>
+</tr>
+<tr>
+<td><strong>Time Complexity</strong></td>
+<td>O(V²) or O((V+E) log V)</td>
+<td>O(V + E)</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td><strong>Space Complexity</strong></td>
+<td>O(V)</td>
+<td>O(V) [O(h) for recursive]</td>
+<td>O(V)</td>
+</tr>
+<tr>
+<td><strong>Weighted Graphs</strong></td>
+<td>✅ Yes (non-negative)</td>
+<td>❌ No</td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td><strong>Finds Shortest Path</strong></td>
+<td>✅ Always</td>
+<td>❌ Not guaranteed</td>
+<td>✅ In unweighted graphs</td>
+</tr>
+<tr>
+<td><strong>Memory Usage</strong></td>
+<td>Medium</td>
+<td>Low (recursive: O(depth))</td>
+<td>High (stores level)</td>
+</tr>
+<tr>
+<td><strong>Best For</strong></td>
+<td>GPS, network routing</td>
+<td>Mazes, topological sort</td>
+<td>Social networks, web crawl</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- Practice Questions -->
+<div class="section-card">
+<h2 style="color:#667eea;margin-bottom:20px">📝 IB-Style Practice Questions</h2>
+
+<!-- Question 1: Dijkstra's -->
+<div class="question-card">
+<span class="qnum">Question 1</span>
+<div class="qtxt">Given the following weighted graph, write pseudocode to implement Dijkstra's algorithm that finds the shortest path from node A to all other nodes. Your pseudocode should include initialization, the main loop, and distance updates.</div>
+<textarea id="a1" placeholder="Write your Dijkstra pseudocode here..."></textarea>
+<button class="btn-reveal" onclick="toggle(1)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(1)">Clear</button>
+<div class="answer" id="s1">
+<h4>✓ Model Answer:</h4>
+<div class="code-block">function DIJKSTRA(Graph, source)
+    // Initialize distances
+    FOR each vertex v in Graph
+        dist[v] ← INFINITY
+        previous[v] ← NULL
+    END FOR
+    dist[source] ← 0
+    
+    // Create unvisited set
+    unvisited ← all vertices in Graph
+    
+    WHILE unvisited is not empty
+        // Select vertex with minimum distance
+        current ← vertex in unvisited with min dist[current]
+        remove current from unvisited
+        
+        // Update distances to neighbors
+        FOR each neighbor n of current
+            IF n in unvisited THEN
+                alt ← dist[current] + weight(current, n)
+                IF alt < dist[n] THEN
+                    dist[n] ← alt
+                    previous[n] ← current
+                END IF
+            END IF
+        END FOR
+    END WHILE
+    
+    RETURN dist, previous
+END function</div>
+
+<div style="background:#f8f9fa;padding:20px;border-radius:8px;margin-top:15px">
+<h4 style="color:#667eea;margin-bottom:15px">📋 Line-by-Line Breakdown:</h4>
+
+<p style="color:#667eea;font-weight:bold;margin-bottom:10px">Initialization Phase:</p>
+<ol style="margin-left:20px;line-height:2;color:#555">
+<li><strong>function DIJKSTRA(Graph, source)</strong> - Function declaration</li>
+<li style="margin-left:20px"><strong>FOR each vertex v in Graph</strong> - Loop through all nodes</li>
+<li style="margin-left:40px"><strong>dist[v] ← INFINITY</strong> - Set initial distance to infinity</li>
+<li style="margin-left:40px"><strong>previous[v] ← NULL</strong> - No previous node yet (for path reconstruction)</li>
+<li style="margin-left:20px"><strong>END FOR</strong></li>
+<li style="margin-left:20px"><strong>dist[source] ← 0</strong> - Distance to starting node is 0</li>
+<li style="margin-left:20px"><strong>unvisited ← all vertices in Graph</strong> - Create set of unvisited nodes</li>
+</ol>
+
+<p style="color:#667eea;font-weight:bold;margin:15px 0 10px 0">Main Loop - Greedy Selection:</p>
+<ol start="8" style="margin-left:20px;line-height:2;color:#555">
+<li><strong>WHILE unvisited is not empty</strong> - Continue until all nodes processed</li>
+<li style="margin-left:20px"><strong>current ← vertex in unvisited with min dist[current]</strong> - <em>Greedy choice: pick closest unvisited node</em></li>
+<li style="margin-left:20px"><strong>remove current from unvisited</strong> - Mark as visited</li>
+</ol>
+
+<p style="color:#667eea;font-weight:bold;margin:15px 0 10px 0">Distance Update Phase:</p>
+<ol start="11" style="margin-left:20px;line-height:2;color:#555">
+<li style="margin-left:20px"><strong>FOR each neighbor n of current</strong> - Check all adjacent nodes</li>
+<li style="margin-left:40px"><strong>IF n in unvisited THEN</strong> - Only update unvisited neighbors</li>
+<li style="margin-left:60px"><strong>alt ← dist[current] + weight(current, n)</strong> - Calculate new distance</li>
+<li style="margin-left:60px"><strong>IF alt < dist[n] THEN</strong> - Is new path shorter?</li>
+<li style="margin-left:80px"><strong>dist[n] ← alt</strong> - Update to shorter distance</li>
+<li style="margin-left:80px"><strong>previous[n] ← current</strong> - Record path for reconstruction</li>
+<li style="margin-left:60px"><strong>END IF</strong></li>
+<li style="margin-left:40px"><strong>END IF</strong></li>
+<li style="margin-left:20px"><strong>END FOR</strong></li>
+<li><strong>END WHILE</strong></li>
+<li><strong>RETURN dist, previous</strong> - Return distances and path information</li>
+<li><strong>END function</strong></li>
+</ol>
+</div>
+
+<p><strong>Key Points:</strong></p>
+<ul>
+<li>Initialize all distances to infinity except source (0)</li>
+<li><strong>Greedy approach:</strong> Always select unvisited node with smallest distance</li>
+<li>Update neighbor distances if shorter path found: <code>new_dist = current_dist + edge_weight</code></li>
+<li>Track previous nodes to reconstruct shortest paths</li>
+<li>Only update distances to unvisited nodes</li>
+<li>Once a node is visited, its shortest distance is finalized</li>
+</ul>
+</div>
+</div>
+
+<!-- Question 2: DFS -->
+<div class="question-card">
+<span class="qnum">Question 2</span>
+<div class="qtxt">Write pseudocode for a <strong>recursive</strong> Depth-First Search algorithm that traverses a graph starting from a given node. Include how you track visited nodes to avoid infinite loops.</div>
+<textarea id="a2" placeholder="Write your DFS pseudocode here..."></textarea>
+<button class="btn-reveal" onclick="toggle(2)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(2)">Clear</button>
+<div class="answer" id="s2">
+<h4>✓ Model Answer:</h4>
+<div class="code-block">// Main function
+procedure DFS_START(Graph, start)
+    visited ← empty set
+    DFS_RECURSIVE(Graph, start, visited)
+END procedure
+
+// Recursive helper
+procedure DFS_RECURSIVE(Graph, current, visited)
+    // Mark current node as visited
+    add current to visited
+    output current  // Process the node
+    
+    // Recursively visit all unvisited neighbors
+    FOR each neighbor of current in Graph
+        IF neighbor NOT in visited THEN
+            DFS_RECURSIVE(Graph, neighbor, visited)
+        END IF
+    END FOR
+END procedure</div>
+
+<div style="background:#f8f9fa;padding:20px;border-radius:8px;margin-top:15px">
+<h4 style="color:#667eea;margin-bottom:15px">📋 Line-by-Line Breakdown:</h4>
+<p style="color:#667eea;font-weight:bold;margin-bottom:10px">Main Function:</p>
+<ol style="margin-left:20px;line-height:2;color:#555">
+<li><strong>procedure DFS_START(Graph, start)</strong> - Entry point function</li>
+<li style="margin-left:20px"><strong>visited ← empty set</strong> - Initialize tracking of visited nodes</li>
+<li style="margin-left:20px"><strong>DFS_RECURSIVE(Graph, start, visited)</strong> - Call recursive helper</li>
+<li><strong>END procedure</strong></li>
+</ol>
+
+<p style="color:#667eea;font-weight:bold;margin:15px 0 10px 0">Recursive Helper:</p>
+<ol start="5" style="margin-left:20px;line-height:2;color:#555">
+<li><strong>procedure DFS_RECURSIVE(Graph, current, visited)</strong> - Recursive function</li>
+<li style="margin-left:20px"><strong>add current to visited</strong> - Mark node as visited</li>
+<li style="margin-left:20px"><strong>output current</strong> - Process the node</li>
+<li style="margin-left:20px"><strong>FOR each neighbor of current in Graph</strong> - Examine all adjacent nodes</li>
+<li style="margin-left:40px"><strong>IF neighbor NOT in visited THEN</strong> - Only process unvisited</li>
+<li style="margin-left:60px"><strong>DFS_RECURSIVE(Graph, neighbor, visited)</strong> - Recurse on neighbor</li>
+<li style="margin-left:40px"><strong>END IF</strong></li>
+<li style="margin-left:20px"><strong>END FOR</strong> - After all neighbors, backtrack automatically</li>
+<li><strong>END procedure</strong></li>
+</ol>
+</div>
+
+<p><strong>Key Points:</strong></p>
+<ul>
+<li>Use a visited set to prevent revisiting nodes</li>
+<li>Process node before exploring neighbors (pre-order)</li>
+<li>Recursively visit each unvisited neighbor</li>
+<li>Backtracking happens automatically via recursion</li>
+<li>Base case: no unvisited neighbors</li>
+</ul>
+</div>
+</div>
+
+<!-- Question 3: BFS -->
+<div class="question-card">
+<span class="qnum">Question 3</span>
+<div class="qtxt">Implement Breadth-First Search using pseudocode with a queue data structure. Your algorithm should start from a given node and visit all reachable nodes level by level.</div>
+<textarea id="a3" placeholder="Write your BFS pseudocode here..."></textarea>
+<button class="btn-reveal" onclick="toggle(3)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(3)">Clear</button>
+<div class="answer" id="s3">
+<h4>✓ Model Answer:</h4>
+<div class="code-block">procedure BFS(Graph, start)
+    // Initialize data structures
+    visited ← empty set
+    queue ← empty queue
+    
+    // Start with the initial node
+    add start to visited
+    enqueue start into queue
+    
+    // Process queue until empty
+    WHILE queue is not empty
+        current ← dequeue from queue
+        output current  // Process the node
+        
+        // Explore all neighbors
+        FOR each neighbor of current in Graph
+            IF neighbor NOT in visited THEN
+                add neighbor to visited
+                enqueue neighbor into queue
+            END IF
+        END FOR
+    END WHILE
+END procedure</div>
+
+<div style="background:#f8f9fa;padding:20px;border-radius:8px;margin-top:15px">
+<h4 style="color:#667eea;margin-bottom:15px">📋 Line-by-Line Breakdown:</h4>
+<ol style="margin-left:20px;line-height:2;color:#555">
+<li><strong>procedure BFS(Graph, start)</strong> - Function declaration</li>
+<li style="margin-left:20px"><strong>visited ← empty set</strong> - Track which nodes we've seen</li>
+<li style="margin-left:20px"><strong>queue ← empty queue</strong> - FIFO structure for processing</li>
+<li style="margin-left:20px"><strong>add start to visited</strong> - Mark starting node</li>
+<li style="margin-left:20px"><strong>enqueue start into queue</strong> - Add start to processing queue</li>
+<li style="margin-left:20px"><strong>WHILE queue is not empty</strong> - Continue until all reachable nodes processed</li>
+<li style="margin-left:40px"><strong>current ← dequeue from queue</strong> - Get next node to process (FIFO)</li>
+<li style="margin-left:40px"><strong>output current</strong> - Process/visit the node</li>
+<li style="margin-left:40px"><strong>FOR each neighbor of current in Graph</strong> - Check all adjacent nodes</li>
+<li style="margin-left:60px"><strong>IF neighbor NOT in visited THEN</strong> - Only process unvisited nodes</li>
+<li style="margin-left:80px"><strong>add neighbor to visited</strong> - Mark as seen</li>
+<li style="margin-left:80px"><strong>enqueue neighbor into queue</strong> - Add to processing queue</li>
+<li style="margin-left:60px"><strong>END IF</strong></li>
+<li style="margin-left:40px"><strong>END FOR</strong></li>
+<li style="margin-left:20px"><strong>END WHILE</strong></li>
+<li><strong>END procedure</strong></li>
+</ol>
+</div>
+
+<p><strong>Key Points:</strong></p>
+<ul>
+<li>Use queue (FIFO) for level-order traversal</li>
+<li>Mark nodes visited when enqueued (not dequeued)</li>
+<li>Process all nodes at current level before moving deeper</li>
+<li>Guarantees shortest path in unweighted graphs</li>
+</ul>
+</div>
+</div>
+
+<!-- Question 4: Comparison -->
+<div class="question-card">
+<span class="qnum">Question 4</span>
+<div class="qtxt">Explain the key differences between DFS and BFS. In what scenarios would you choose one over the other? Provide specific examples.</div>
+<textarea id="a4" placeholder="Write your comparison here..."></textarea>
+<button class="btn-reveal" onclick="toggle(4)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(4)">Clear</button>
+<div class="answer" id="s4">
+<h4>✓ Model Answer:</h4>
+<p><strong>Key Differences:</strong></p>
+<table class="comparison-table" style="margin:15px 0">
+<tr>
+<th>Aspect</th>
+<th>DFS</th>
+<th>BFS</th>
+</tr>
+<tr>
+<td>Data Structure</td>
+<td>Stack (or recursion)</td>
+<td>Queue</td>
+</tr>
+<tr>
+<td>Traversal Order</td>
+<td>Deep first, then backtrack</td>
+<td>Level by level</td>
+</tr>
+<tr>
+<td>Memory Usage</td>
+<td>Lower (O(depth))</td>
+<td>Higher (O(width))</td>
+</tr>
+<tr>
+<td>Path Found</td>
+<td>Not necessarily shortest</td>
+<td>Shortest in unweighted graphs</td>
+</tr>
+</table>
+
+<p><strong>When to Choose DFS:</strong></p>
+<ul>
+<li><strong>Maze solving:</strong> Find ANY path to exit (doesn't need to be shortest)</li>
+<li><strong>Topological sorting:</strong> Ordering tasks with dependencies</li>
+<li><strong>Cycle detection:</strong> Finding loops in graphs</li>
+<li><strong>Memory constrained:</strong> When graph is very wide</li>
+<li><strong>Example:</strong> File system traversal (go deep into folders)</li>
+</ul>
+
+<p><strong>When to Choose BFS:</strong></p>
+<ul>
+<li><strong>Shortest path:</strong> Finding minimum steps in unweighted graph</li>
+<li><strong>Social networks:</strong> "Friends of friends" (connections by degree)</li>
+<li><strong>Web crawlers:</strong> Discover nearby pages first</li>
+<li><strong>Level-order operations:</strong> Process nodes by distance from source</li>
+<li><strong>Example:</strong> GPS navigation in unweighted road networks</li>
+</ul>
+
+<p><strong>Conclusion:</strong> Use BFS when you need the shortest path or level-order processing. Use DFS when you need to explore as far as possible, detect cycles, or have memory constraints.</p>
+</div>
+</div>
+
+<!-- Question 5: Trace -->
+<div class="question-card">
+<span class="qnum">Question 5</span>
+<div class="qtxt">Trace Dijkstra's algorithm on the graph below starting from node A. Show the distance table after each iteration and indicate the final shortest distances to all nodes.
+<br><br>
+<strong>Graph:</strong> A--(4)--B--(3)--D
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C--(1)--E
+</div>
+<textarea id="a5" placeholder="Trace the algorithm step by step..."></textarea>
+<button class="btn-reveal" onclick="toggle(5)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(5)">Clear</button>
+<div class="answer" id="s5">
+<h4>✓ Complete Trace:</h4>
+<p><strong>Initial State:</strong></p>
+<pre style="background:#f8f9fa;padding:10px;border-radius:5px">
+Node    Distance    Previous    Status
+A       0           -           Unvisited
+B       ∞           -           Unvisited
+C       ∞           -           Unvisited
+D       ∞           -           Unvisited
+E       ∞           -           Unvisited
+</pre>
+
+<p><strong>Iteration 1: Select A (distance = 0)</strong></p>
+<pre style="background:#f8f9fa;padding:10px;border-radius:5px">
+Update neighbors of A:
+- B: 0 + 4 = 4 (update from ∞ to 4)
+- C: 0 + 2 = 2 (update from ∞ to 2)
+Mark A as visited
+
+Node    Distance    Previous    Status
+A       0           -           Visited
+B       4           A           Unvisited
+C       2           A           Unvisited
+D       ∞           -           Unvisited
+E       ∞           -           Unvisited
+</pre>
+
+<p><strong>Iteration 2: Select C (distance = 2, smallest unvisited)</strong></p>
+<pre style="background:#f8f9fa;padding:10px;border-radius:5px">
+Update neighbors of C:
+- B: 2 + 2 = 4 (not better than current 4)
+- E: 2 + 1 = 3 (update from ∞ to 3)
+Mark C as visited
+
+Node    Distance    Previous    Status
+A       0           -           Visited
+B       4           A           Unvisited
+C       2           A           Visited
+D       ∞           -           Unvisited
+E       3           C           Unvisited
+</pre>
+
+<p><strong>Iteration 3: Select E (distance = 3)</strong></p>
+<pre style="background:#f8f9fa;padding:10px;border-radius:5px">
+Update neighbors of E:
+- D: 3 + 5 = 8 (update from ∞ to 8)
+Mark E as visited
+
+Node    Distance    Previous    Status
+A       0           -           Visited
+B       4           A           Unvisited
+C       2           A           Visited
+D       8           E           Unvisited
+E       3           C           Visited
+</pre>
+
+<p><strong>Iteration 4: Select B (distance = 4)</strong></p>
+<pre style="background:#f8f9fa;padding:10px;border-radius:5px">
+Update neighbors of B:
+- D: 4 + 3 = 7 (update from 8 to 7, shorter path!)
+Mark B as visited
+
+Node    Distance    Previous    Status
+A       0           -           Visited
+B       4           A           Visited
+C       2           A           Visited
+D       7           B           Unvisited
+E       3           C           Visited
+</pre>
+
+<p><strong>Iteration 5: Select D (distance = 7)</strong></p>
+<pre style="background:#f8f9fa;padding:10px;border-radius:5px">
+No unvisited neighbors to update
+Mark D as visited
+
+FINAL SHORTEST DISTANCES FROM A:
+Node    Distance    Path
+A       0           -
+B       4           A → B
+C       2           A → C
+D       7           A → B → D
+E       3           A → C → E
+</pre>
+</div>
+</div>
+</div>
+
+<footer>
+<p>© 2025 IB Graph Algorithms Study Guide | DP Computer Science</p>
+<p style="margin-top:10px;font-size:0.9em">Master Dijkstra's, DFS & BFS for your IB exams!</p>
+<p style="margin-top:5px;font-size:0.85em">
+<a href="https://pseudocodeinteractive.netlify.app/">Pseudocode Practice</a> |
+<a href="https://pseudocode.deepjain.com/">Pseudocode Reference</a>
+</p>
+</footer>
+
+</div>
+
+<script>
+function toggle(n){const s=document.getElementById('s'+n);const b=event.target;if(s.classList.contains('show')){s.classList.remove('show');b.textContent='Reveal Answer'}else{s.classList.add('show');b.textContent='Hide Answer';save(n)}}
+function clr(n){if(confirm('Clear your answer?')){document.getElementById('a'+n).value='';localStorage.removeItem('graph'+n)}}
+function save(n){localStorage.setItem('graphv'+n,'1')}
+document.querySelectorAll('textarea').forEach((t,i)=>{const n=i+1;const saved=localStorage.getItem('graph'+n);if(saved)t.value=saved;t.addEventListener('input',()=>localStorage.setItem('graph'+n,t.value))});
+</script>
+</body>
+</html>
